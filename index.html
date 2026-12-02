@@ -24,4 +24,4 @@
 <section id="wealth" class="page"><button class="back" onclick="showPage('home')">← Вернуться в королевство</button><div class="page-banner"><div class="eyebrow">Сокровищницы королевства</div><h1>Топ-15 богатейших гильдий</h1><p>Гильдии с самыми ценными карточными сокровищницами. Богатство измеряется в валюте S.</p><span class="pill">ТОП · 15 ГИЛЬДИЙ</span></div><div class="empty"><div class="big">✧</div><b>Сокровищницы ждут оценки</b><br>После подключения данных здесь появятся пятнадцать самых богатых гильдий и стоимость их карточных сокровищниц в валюте S.</div></section>
 </main><footer class="footer">SENKURO ARENA · ХРОНИКИ КОРОЛЕВСТВА</footer></div>
 <script>function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const t=document.getElementById(id);if(t)t.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(history.replaceState)history.replaceState(null,'','#'+id)}window.addEventListener('load',()=>{const id=location.hash.slice(1);if(['guilds','players','wealth'].includes(id))showPage(id)});</script>
-</body><script src="/arena-extras.js" defer></script>
+</body><></script>
