@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101116">
+  <title>Senkuro Arena — Extras</title>
+  <style>
+    :root {
+      --bg: #0c0d12;
+      --panel: rgba(25, 27, 36, .88);
+      --panel2: #1d202b;
+      --text: #f2f0eb;
+      --muted: #a4a6b2;
+      --gold: #c9a45b;
+      --gold2: #f0d18a;
+      --line: rgba(201,164,91,.25);
+      --shadow: 0 18px 55px rgba(0,0,0,.35);
+    }
+    body.light {
+      --bg: #e9e5dc;
+      --panel: rgba(255,255,255,.9);
+      --panel2: #f5f0e6;
+      --text: #22232a;
+      --muted: #656775;
+      --line: rgba(130,95,35,.25);
+      --shadow: 0 18px 55px rgba(60,45,20,.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(157,111,45,.22), transparent 55%),
+        radial-gradient(ellipse at 100% 100%, rgba(68,71,112,.16), transparent 40%),
+        var(--bg);
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      transition: background .25s, color .25s;
+    }
+    .wrap { width: min(940px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 36px; }
+    header { text-align: center; margin-bottom: 34px; }
+    .crest { color: var(--gold2); font-size: 34px; margin-bottom: 12px; }
+    .eyebrow { color: var(--gold); letter-spacing: .28em; font-size: 11px; font-weight: 800; }
+    h1 { margin: 12px 0 8px; font-family: Georgia, serif; letter-spacing: .07em; font-size: clamp(30px, 6vw, 48px); }
+    .subtitle { color: var(--muted); font-size: 14px; }
+    .rule { width: 130px; height: 1px; margin: 22px auto 0; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+      background: var(--panel); box-shadow: var(--shadow); backdrop-filter: blur(12px);
+    }
+    .card h2 { margin: 0 0 9px; font-size: 17px; }
+    .desc { color: var(--muted); font-size: 13px; line-height: 1.55; margin: 0 0 18px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .clock { font: 600 clamp(27px, 5vw, 38px)/1.2 Georgia, serif; letter-spacing: .04em; }
+    .date { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    button {
+      border: 1px solid var(--line); color: var(--text); background: var(--panel2);
+      border-radius: 10px; padding: 11px 15px; font-weight: 700; cursor: pointer;
+      transition: transform .15s, border-color .15s, background .15s;
+    }
+    button:hover { transform: translateY(-2px); border-color: var(--gold); }
+    button.primary { background: linear-gradient(135deg, #9b7438, #c9a45b); color: #17130c; border: 0; }
+    .status { color: var(--muted); font-size: 12px; margin-top: 12px; }
+    .status strong { color: var(--gold2); }
+    .switch {
+      width: 54px; height: 30px; border-radius: 30px; padding: 3px;
+      background: #454754; border: 0; flex: 0 0 auto;
+    }
+    .switch::after {
+      content: ""; display: block; width: 24px; height: 24px; border-radius: 50%;
+      background: #fff; transition: transform .2s;
+    }
+    .switch.on { background: #9b7438; }
+    .switch.on::after { transform: translateX(24px); }
+    .wide { grid-column: 1 / -1; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    footer { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: .12em; margin-top: 30px; }
+    @media (max-width: 650px) {
+      .wrap { padding-top: 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .wide { grid-column: auto; }
+      .card { padding: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="crest">⚔</div>
+      <div class="eyebrow">SENKURO ARENA</div>
+      <h1>THE HALL OF FEATURES</h1>
+      <div class="subtitle">Дополнительные возможности арены</div>
+      <div class="rule"></div>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>⌚ Время арены</h2>
+        <p class="desc">Текущие дата и время на твоём устройстве.</p>
+        <div class="clock" id="clock">--:--:--</div>
+        <div class="date" id="date">Загрузка даты…</div>
+      </article>
+
+      <article class="card">
+        <div class="row">
+          <div>
+            <h2>♫ Атмосфера арены</h2>
+            <p class="desc">Спокойная оригинальная фоновая мелодия.</p>
+          </div>
+          <button class="switch" id="musicToggle" aria-label="Включить или выключить музыку" aria-pressed="false"></button>
+        </div>
+        <div class="row">
+          <span class="status" id="musicStatus">Музыка выключена</span>
+          <button class="primary" id="musicButton">Включить музыку</button>
+        </div>
+        <div class="status">Звук запускается только по твоему нажатию.</div>
+      </article>
+
+      <article class="card">
+        <h2>◐ Оформление</h2>
+        <p class="desc">Переключи внешний вид этой дополнительной страницы.</p>
+        <button id="themeButton">Переключить тему</button>
+      </article>
+
+      <article class="card">
+        <h2>⌁ Быстрая ссылка</h2>
+        <p class="desc">Скопируй адрес основного проекта Senkuro Arena.</p>
+        <button class="primary" id="copyButton">Скопировать ссылку</button>
+        <div class="status" id="copyStatus" aria-live="polite"></div>
+      </article>
+
+      <article class="card wide">
+        <h2>✦ Кодекс арены</h2>
+        <p class="desc">Небольшой набор правил для участников: уважай соперников, соблюдай правила соревнований и играй честно. Репутация строится поступками.</p>
+        <div class="actions">
+          <button id="quoteButton">Случайная фраза</button>
+          <button id="topButton">Вернуться наверх</button>
+        </div>
+        <div class="status" id="quote" aria-live="polite">«Сила арены — в тех, кто принимает вызов».</div>
+      </article>
+    </section>
+
+    <footer>⚔ SENKURO ARENA · UNOFFICIAL EXTRA PAGE</footer>
+  </main>
+
+  <script>
+    // Часы и дата
+    const clockEl = document.getElementById('clock');
+    const dateEl = document.getElementById('date');
+    function updateClock() {
+      const now = new Date();
+      clockEl.textContent = now.toLocaleTimeString('ru-RU');
+      dateEl.textContent = now.toLocaleDateString('ru-RU', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Оригинальная синтезированная фоновая музыка (без внешних файлов)
+    let audioContext = null;
+    let masterGain = null;
+    let oscillators = [];
+    let musicOn = false;
+
+    function startMusic() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        document.getElementById('musicStatus').textContent = 'Браузер не поддерживает Web Audio';
+        return;
+      }
+      if (!audioContext) {
+        audioContext = new AudioCtx();
+        masterGain = audioContext.createGain();
+        masterGain.gain.value = 0.0001;
+        masterGain.connect(audioContext.destination);
+
+        // Мягкие длительные ноты: оригинальный атмосферный звуковой фон.
+        const notes = [110, 164.81, 220, 164.81];
+        notes.forEach((frequency, index) => {
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          osc.type = index === 1 ? 'sine' : 'triangle';
+          osc.frequency.value = frequency;
+          gain.gain.value = index === 0 ? 0.18 : 0.07;
+          osc.connect(gain);
+          gain.connect(masterGain);
+          osc.start();
+          oscillators.push(osc);
+        });
+      }
+      audioContext.resume().then(() => {
+        masterGain.gain.cancelScheduledValues(audioContext.currentTime);
+        masterGain.gain.setTargetAtTime(0.12, audioContext.currentTime, 0.8);
+        musicOn = true;
+        updateMusicUI();
+      });
+    }
+
+    function stopMusic() {
+      if (audioContext && masterGain) {
+        masterGain.gain.cancelScheduledValues(audioContext.currentTime);
+        masterGain.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.25);
+      }
+      musicOn = false;
+      updateMusicUI();
+    }
+
+    function updateMusicUI() {
+      const toggle = document.getElementById('musicToggle');
+      toggle.classList.toggle('on', musicOn);
+      toggle.setAttribute('aria-pressed', String(musicOn));
+      document.getElementById('musicButton').textContent = musicOn ? 'Выключить музыку' : 'Включить музыку';
+      document.getElementById('musicStatus').textContent = musicOn ? '♫ Музыка включена' : 'Музыка выключена';
+    }
+    function toggleMusic() { musicOn ? stopMusic() : startMusic(); }
+    document.getElementById('musicToggle').addEventListener('click', toggleMusic);
+    document.getElementById('musicButton').addEventListener('click', toggleMusic);
+
+    // Тема страницы
+    document.getElementById('themeButton').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+    });
+
+    // Копирование адреса проекта
+    document.getElementById('copyButton').addEventListener('click', async () => {
+      const status = document.getElementById('copyStatus');
+      const projectUrl = 'https://senkuroarena.vercel.app';
+      try {
+        await navigator.clipboard.writeText(projectUrl);
+        status.textContent = 'Ссылка скопирована.';
+      } catch {
+        status.textContent = projectUrl;
+      }
+    });
+
+    // Случайные фразы
+    const quotes = [
+      '«Сила арены — в тех, кто принимает вызов».',
+      '«Настоящий рейтинг подтверждается делом».',
+      '«Каждый турнир пишет новую историю».',
+      '«Победа начинается с решимости».',
+      '«Достойный соперник делает победу значимой».'
+    ];
+    document.getElementById('quoteButton').addEventListener('click', () => {
+      const quote = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById('quote').textContent = quote;
+    });
+    document.getElementById('topButton').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // При уходе со страницы останавливаем звук.
+    window.addEventListener('pagehide', () => {
+      if (audioContext) audioContext.close();
+    });
+  </script>
+</body>
+</html>
